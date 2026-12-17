@@ -1,0 +1,32 @@
+{
+  "id": "./",
+  "name": "我的心愿",
+  "short_name": "我的心愿",
+  "lang": "zh-CN",
+  "description": "收藏喜欢的商品照片，想攒钱时记一笔。",
+  "display": "standalone",
+  "scope": "./",
+  "start_url": "./",
+  "background_color": "#fffefa",
+  "theme_color": "#fffefa",
+  "icons": [
+    {
+      "src": "./app-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "./app-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    },
+    {
+      "src": "./maskable-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    }
+  ]
+}
