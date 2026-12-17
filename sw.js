@@ -1,6 +1,6 @@
 // Only the static, empty photo wall belongs here. Never cache sign-in routes,
 // arbitrary paths, requests with query strings, user photos or exported backups.
-const RELEASE = '1b01326e4dfe1dd64fc9'
+const RELEASE = 'a69b1f7bec5fcc45c4d3'
 const PREFIX = 'wishwall-shell-'
 const BUCKET = PREFIX + RELEASE
 const ROOT = self.registration.scope
@@ -50,7 +50,11 @@ self.addEventListener('message', event => {
 self.addEventListener('fetch', event => {
   const request = event.request
   if (request.method !== 'GET') return
-  const isApp = request.mode === 'navigate' && (request.url === ROOT || request.url === ROOT + 'index.html')
+  // A QR link can include #wall. Match its document without the fragment,
+  // while preserving the query string and the actual URL used for fetch.
+  const address = new URL(request.url)
+  address.hash = ''
+  const isApp = request.mode === 'navigate' && (address.href === ROOT || address.href === ROOT + 'index.html')
   if (!isApp && !staticPaths.has(request.url)) return
   event.respondWith((async () => {
     const installed = () => caches.match(isApp ? ROOT : request.url, { cacheName: BUCKET, ignoreVary: true })
