@@ -1,6 +1,6 @@
 // Only the static, empty photo wall belongs here. Never cache sign-in routes,
 // arbitrary paths, requests with query strings, user photos or exported backups.
-const RELEASE = '4f371244dcc109fbaca5'
+const RELEASE = 'b1e21636f96282b3e5b3'
 const PREFIX = 'wishwall-shell-'
 const BUCKET = PREFIX + RELEASE
 const ROOT = self.registration.scope
