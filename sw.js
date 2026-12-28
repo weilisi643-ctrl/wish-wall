@@ -1,10 +1,10 @@
 // Only the static, empty photo wall belongs here. Never cache sign-in routes,
 // arbitrary paths, requests with query strings, user photos or exported backups.
-const RELEASE = '0674b9ad7f2522ae74b5'
+const RELEASE = '4d0cca559ea97e56207c'
 const PREFIX = 'wishwall-shell-'
 const BUCKET = PREFIX + RELEASE
 const ROOT = self.registration.scope
-const FILES = ["apple-touch-icon.png","favicon-32.png","favicon.svg","app-192.png","app-512.png","maskable-512.png","manifest.webmanifest"]
+const FILES = ["heic.js","apple-touch-icon.png","favicon-32.png","favicon.svg","app-192.png","app-512.png","maskable-512.png","manifest.webmanifest"]
 const staticPaths = new Set(FILES.map(name => new URL(name, ROOT).href))
 const marker = '<meta name="wish-release" content="' + RELEASE + '"'
 
